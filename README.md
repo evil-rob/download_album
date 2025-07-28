@@ -1,4 +1,4 @@
-# download_songs.sh
+# download_albums.sh
 
 Download several videos in parallel.
 
@@ -25,14 +25,14 @@ yt-dlp and BASH.
 * Supply a playlist URL on the argument list with an optional number to set the number of processes to use.
 * A cookies file can be supplied as an environment variable. (Not yet implemented)
 ```
-$ download_songs.sh {URL} [n]
+$ download_albums.sh {URL} [n] [music dir]
 ```
 
 ## Help
 
 Check the help.
 ```
-download_songs.sh -h
+download_albums.sh -h
 ```
 
 ## Authors
