@@ -16,7 +16,6 @@ usage()
 
 url="${1:-}"
 procs="${2:-1}"
-music_dir="${3:-}"
 yt=$(command -v yt-dlp) || \
     { echo "ERROR: 'yt-dlp' is not installed." >&2; exit 1; }
 jq=$(command -v jq) || \
@@ -44,20 +43,8 @@ esac
 # Find music directory. Use whatever is supplied in $3, otherwise use
 # xdg-user-dir (if installed). If no xdg-user-dir, look for $HOME/Music.
 # If no music directory found, fall back to $PWD.
-if [ -z "$music_dir" ]
-then
-    if command -v xdg-user-dir >/dev/null 2>&1
-    then
-        music_dir=$(xdg-user-dir MUSIC)
-    elif [ -d "$HOME/Music" ]
-    then
-        music_dir="$HOME/Music"
-        echo "[$(basename "$0")] No 'xdg-user-dir' installed. Falling back to $music_dir"
-    else
-        music_dir="$PWD"
-        echo "[$(basename "$0")] No music directory found. Falling back to $music_dir"
-    fi
-fi
+music_dir=${3:-$(xdg-user-dir MUSIC 2>/dev/null || echo "$HOME/Music")}
+[ -d "$music_dir" ] || music_dir="$PWD"
 
 # Get playlist JSON
 echo "[$(basename "$0")] Getting playlist data"
